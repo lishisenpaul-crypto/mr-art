@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARTIST HUB | 藝術媒介空間</title>
+    <style>
+        /* Cowboy 風格的高級感設定 */
+        body, html { margin: 0; padding: 0; font-family: 'Helvetica Neue', Arial, sans-serif; scroll-behavior: smooth; background: #000; color: white; }
+        
+        /* 導覽列 */
+        nav { position: fixed; top: 0; width: 100%; padding: 20px; display: flex; justify-content: space-between; z-index: 1000; background: rgba(0,0,0,0.5); backdrop-filter: blur(10px); }
+        nav a { color: white; text-decoration: none; margin: 0 15px; font-weight: 300; letter-spacing: 1px; }
+
+        /* 全螢幕媒介區塊 */
+        .section { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background-size: cover; background-position: center; position: relative; border-bottom: 1px solid #222; }
+        .section h2 { font-size: 4rem; margin: 0; text-transform: uppercase; letter-spacing: 5px; }
+        .section p { font-size: 1.2rem; opacity: 0.8; margin-bottom: 30px; }
+        
+        /* 按鈕風格 */
+        .btn { padding: 12px 40px; border: 1px solid white; color: white; text-decoration: none; border-radius: 30px; transition: 0.3s; background: rgba(255,255,255,0.1); }
+        .btn:hover { background: white; color: black; }
+
+        /* 上傳區域 (隱藏在側邊或底部) */
+        #upload-section { padding: 80px 20px; background: #111; text-align: center; }
+        input[type="file"] { margin: 20px 0; color: white; }
+
+        /* 熱度排行標籤 */
+        .hot-rank { position: absolute; bottom: 40px; right: 40px; font-size: 0.9rem; color: #ff4400; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo"><strong>ARTIST.</strong></div>
+    <div>
+        <a href="#digital">數位繪圖</a>
+        <a href="#oil">傳統油畫</a>
+        <a href="#sculpture">立體雕塑</a>
+        <a href="#upload-section">我要投稿</a>
+    </div>
+</nav>
+
+<div id="digital" class="section" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1920&q=80');">
+    <h2>Digital Art</h2>
+    <p>探索數位媒介的無限可能</p>
+    <a href="#" class="btn" onclick="addHot(1)">查看作品 (熱度: <span id="rank-1">852</span>)</a>
+</div>
+
+<div id="oil" class="section" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=1920&q=80');">
+    <h2>Oil Painting</h2>
+    <p>經典媒介的厚重質感</p>
+    <a href="#" class="btn" onclick="addHot(2)">查看作品 (熱度: <span id="rank-2">420</span>)</a>
+</div>
+
+<div id="upload-section">
+    <h2>發布你的作品</h2>
+    <p>讓全世界看到你的才華</p>
+    <div style="max-width: 500px; margin: 0 auto; background: #222; padding: 30px; border-radius: 15px;">
+        <input type="file" id="imageInput" accept="image/*"><br>
+        <input type="text" placeholder="作品名稱" style="width: 80%; padding: 10px; margin: 10px 0; border-radius: 5px; border: none;"><br>
+        <select style="width: 85%; padding: 10px; margin: 10px 0; border-radius: 5px;">
+            <option>選擇媒介</option>
+            <option>數位繪圖</option>
+            <option>傳統油畫</option>
+            <option>立體雕塑</option>
+        </select><br>
+        <button class="btn" style="margin-top: 20px; background: white; color: black; font-weight: bold;" onclick="uploadAlert()">上傳作品</button>
+    </div>
+</div>
+
+<script>
+    function addHot(id) {
+        let el = document.getElementById('rank-' + id);
+        let count = parseInt(el.innerText);
+        el.innerText = count + 1;
+        alert("感謝觀看！該媒介熱度已提升。");
+    }
+
+    function uploadAlert() {
+        const file = document.getElementById('imageInput').files[0];
+        if(file) {
+            alert("上傳成功！你的作品已進入「" + file.name + "」審核隊列。");
+        } else {
+            alert("請先選擇一張作品圖片。");
+        }
+    }
+</script>
+
+</body>
+</html>
